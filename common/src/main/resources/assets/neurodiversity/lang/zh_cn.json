@@ -4,5 +4,6 @@
   "item.neurodiversity.red_prescription": "红色处方笺（专注达）",
   "item.neurodiversity.atomoxetine": "托莫西汀",
   "item.neurodiversity.concerta": "专注达",
-  "itemGroup.neurodiversity": "神经多样性"
+  "itemGroup.neurodiversity": "神经多样性",
+  "effect.neurodiversity.daydream": "白日梦"
 }

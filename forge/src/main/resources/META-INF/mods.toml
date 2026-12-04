@@ -5,7 +5,7 @@ issueTrackerURL="https://example.invalid/neurodiversity"
 
 [[mods]]
 modId="neurodiversity"
-version="1.0.4"
+version="1.0.5"
 displayName="神经多样性：ADHD 与 ASD 生活"
 authors="frisk"
 description='''

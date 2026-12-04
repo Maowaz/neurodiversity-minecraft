@@ -3,6 +3,7 @@ package com.neurodiversity.core;
 import com.neurodiversity.data.NeuroSavedData;
 import com.neurodiversity.data.PlayerProfile;
 import com.neurodiversity.menu.NeuroMenu;
+import com.neurodiversity.registry.ModEffects;
 import com.neurodiversity.registry.ModItems;
 import com.neurodiversity.util.Texts;
 import com.neurodiversity.world.ClinicBuilder;
@@ -104,6 +105,7 @@ public final class NeuroEngine {
         RuntimeState rt = state(player);
         rt.wasSleeping = false;
         rt.distractionTicks = 0;
+        clearDaydreamEffect(player);
         rt.lastDimension = player.level().dimension();
         PlayerProfile profile = NeuroSavedData.get(player.server).profile(player);
         if (profile.hasAsd() && profile.symptomsEnabled()) {
@@ -151,6 +153,7 @@ public final class NeuroEngine {
 
         if (!profile.symptomsEnabled()) {
             rt.distractionTicks = 0;
+            clearDaydreamEffect(player);
             return;
         }
 
@@ -233,6 +236,15 @@ public final class NeuroEngine {
         rt.distractionStepCooldown = 0;
         rt.distractionYaw = player.getYRot();
         rt.distractionPitch = player.getXRot();
+        if (ModEffects.DAYDREAM != null) {
+            player.addEffect(new MobEffectInstance(ModEffects.DAYDREAM, 65, 0, false, false, false));
+        }
+    }
+
+    private static void clearDaydreamEffect(ServerPlayer player) {
+        if (ModEffects.DAYDREAM != null) {
+            player.removeEffect(ModEffects.DAYDREAM);
+        }
     }
 
     private static void tickDistraction(ServerPlayer player, RuntimeState rt) {
@@ -241,10 +253,12 @@ public final class NeuroEngine {
         }
         if (player.isSleeping()) {
             rt.distractionTicks = 0;
+            clearDaydreamEffect(player);
             return;
         }
         rt.distractionTicks--;
         if (rt.distractionTicks == 0) {
+            clearDaydreamEffect(player);
             Texts.action(player, "§7你慢慢回过神来。");
             return;
         }

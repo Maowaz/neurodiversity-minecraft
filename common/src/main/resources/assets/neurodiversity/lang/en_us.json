@@ -4,5 +4,6 @@
   "item.neurodiversity.red_prescription": "Red Prescription (Concerta)",
   "item.neurodiversity.atomoxetine": "Atomoxetine",
   "item.neurodiversity.concerta": "Concerta",
-  "itemGroup.neurodiversity": "Neurodiversity"
+  "itemGroup.neurodiversity": "Neurodiversity",
+  "effect.neurodiversity.daydream": "Daydream"
 }

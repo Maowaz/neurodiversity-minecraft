@@ -2,8 +2,10 @@ package com.neurodiversity.forge;
 
 import com.neurodiversity.Neurodiversity;
 import com.neurodiversity.menu.NeuroMenu;
+import com.neurodiversity.registry.ModEffects;
 import com.neurodiversity.registry.ModItems;
 import com.neurodiversity.registry.ModMenus;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.extensions.IForgeMenuType;
@@ -20,6 +22,8 @@ public final class NeurodiversityForge {
             DeferredRegister.create(ForgeRegistries.ITEMS, Neurodiversity.MOD_ID);
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(ForgeRegistries.MENU_TYPES, Neurodiversity.MOD_ID);
+    public static final DeferredRegister<MobEffect> MOB_EFFECTS =
+            DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, Neurodiversity.MOD_ID);
 
     public static final RegistryObject<Item> ADHD_SCALE = ITEMS.register("adhd_scale", () -> {
         Item item = ModItems.newScale();
@@ -46,6 +50,11 @@ public final class NeurodiversityForge {
         ModItems.CONCERTA = item;
         return item;
     });
+    public static final RegistryObject<MobEffect> DAYDREAM = MOB_EFFECTS.register("daydream", () -> {
+        MobEffect effect = ModEffects.newDaydream();
+        ModEffects.DAYDREAM = effect;
+        return effect;
+    });
     public static final RegistryObject<MenuType<NeuroMenu>> NEURO_MENU = MENUS.register("neuro_menu", () -> {
         MenuType<NeuroMenu> type = IForgeMenuType.create((id, inventory, buffer) -> new NeuroMenu(id, inventory));
         ModMenus.NEURO_MENU = type;
@@ -56,5 +65,6 @@ public final class NeurodiversityForge {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);
         MENUS.register(bus);
+        MOB_EFFECTS.register(bus);
     }
 }

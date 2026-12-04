@@ -4,6 +4,7 @@ import com.neurodiversity.Neurodiversity;
 import com.neurodiversity.command.NeuroCommand;
 import com.neurodiversity.core.NeuroEngine;
 import com.neurodiversity.menu.NeuroMenu;
+import com.neurodiversity.registry.ModEffects;
 import com.neurodiversity.registry.ModItems;
 import com.neurodiversity.registry.ModMenus;
 import net.fabricmc.api.ModInitializer;
@@ -34,6 +35,8 @@ public final class NeurodiversityFabric implements ModInitializer {
         Item atomoxetine = registerItem("atomoxetine", ModItems.newAtomoxetine());
         Item concerta = registerItem("concerta", ModItems.newConcerta());
         ModItems.bind(scale, white, red, atomoxetine, concerta);
+        ModEffects.bind(Registry.register(BuiltInRegistries.MOB_EFFECT,
+                Neurodiversity.id("daydream"), ModEffects.newDaydream()));
 
         ModMenus.NEURO_MENU = Registry.register(BuiltInRegistries.MENU,
                 Neurodiversity.id("neuro_menu"),

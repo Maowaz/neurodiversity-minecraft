@@ -8,9 +8,9 @@
 
 | 加载器 | Minecraft | 文件 | 运行时依赖 |
 |---|---|---|---|
-| Forge | 1.20.1 | `neurodiversity-1.20.1-1.0.4-forge.jar` | Forge 47.x |
-| Fabric | 1.20.1 | `neurodiversity-1.20.1-1.0.4-fabric.jar` | Fabric Loader ≥ 0.15.11 + Fabric API 0.92.x（1.20.1） |
-| NeoForge | 1.20.1 | `neurodiversity-1.20.1-1.0.4-neoforge.jar` | NeoForge 47.x |
+| Forge | 1.20.1 | `neurodiversity-1.20.1-1.0.5-forge.jar` | Forge 47.x |
+| Fabric | 1.20.1 | `neurodiversity-1.20.1-1.0.5-fabric.jar` | Fabric Loader ≥ 0.15.11 + Fabric API 0.92.x（1.20.1） |
+| NeoForge | 1.20.1 | `neurodiversity-1.20.1-1.0.5-neoforge.jar` | NeoForge 47.x |
 
 - Java 17。
 - 单人游戏与多人游戏均可使用；服务器与客户端都需要安装本模组。
@@ -82,7 +82,7 @@
 ### ADHD
 
 - **注意力缺陷型**（系统随机 1/3）：
-  - 周期性的走神：视线会被缓慢、无规律地带偏约 3 秒，短暂失去任务焦点；
+  - 周期性的走神：视线会被缓慢、无规律地带偏约 3 秒，同时叠加一层轻薄的磨砂/雾化朦胧效果；
   - 粗心失误：工具额外磨损、攻击落空、阅读/交易时走神；
   - 丢失/放错物品：背包中的物品被移到别的格子，或掉落在附近且短时间无法拾取；
   - 执行功能/回避：面对附魔台、铁砧、讲台等需要持续投入的方块时，有概率直接放弃交互；
@@ -152,9 +152,9 @@ B 组四类中，系统**随机抽取两类**，并在每类中随机选 1 个�
 
 产物会收集到 `dist/`：
 
-- `neurodiversity-1.20.1-1.0.4-forge.jar`
-- `neurodiversity-1.20.1-1.0.4-fabric.jar`
-- `neurodiversity-1.20.1-1.0.4-neoforge.jar`
+- `neurodiversity-1.20.1-1.0.5-forge.jar`
+- `neurodiversity-1.20.1-1.0.5-fabric.jar`
+- `neurodiversity-1.20.1-1.0.5-neoforge.jar`
 
 也可以单独构建：
 
