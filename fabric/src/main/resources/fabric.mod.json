@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "neurodiversity",
+  "version": "${version}",
+  "name": "Neurodiversity: ADHD & ASD Life",
+  "description": "A Minecraft simulation of ADHD and ASD daily life, with a community clinic, rating scales, prescriptions, atomoxetine and Concerta. Not medical advice.",
+  "authors": ["frisk"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/neurodiversity/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.neurodiversity.fabric.NeurodiversityFabric"],
+    "client": ["com.neurodiversity.fabric.NeurodiversityFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "fabric-api": "*",
+    "minecraft": "~1.20.1",
+    "java": ">=17"
+  }
+}

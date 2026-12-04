@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://example.invalid/neurodiversity"
+
+[[mods]]
+modId="neurodiversity"
+version="1.0.3"
+displayName="神经多样性：ADHD 与 ASD 生活"
+authors="frisk"
+description='''
+一个以 Minecraft 为媒介体验 ADHD 与 ASD 日常生活的模拟模组。
+
+首次进入存档时选择 ADHD、ASD 或共病；ADHD 表现型由系统以相等概率分配，
+ASD 则随机抽取两类重复/受限模式。你可以去社区卫生中心看医师、购买量表、
+开处方，并在药师处取药。托莫西汀与专注达都有符合说明的副作用与 7 天疗程。
+
+本模组只是体验性模拟，不是医疗建议，也不能替代现实中的诊断与治疗。
+'''
+logoFile="icon.png"
+
+[[dependencies.neurodiversity]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

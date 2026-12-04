@@ -1,0 +1,8 @@
+{
+  "item.neurodiversity.adhd_scale": "ADHD 量表",
+  "item.neurodiversity.white_prescription": "白色处方笺（托莫西汀）",
+  "item.neurodiversity.red_prescription": "红色处方笺（专注达）",
+  "item.neurodiversity.atomoxetine": "托莫西汀",
+  "item.neurodiversity.concerta": "专注达",
+  "itemGroup.neurodiversity": "神经多样性"
+}

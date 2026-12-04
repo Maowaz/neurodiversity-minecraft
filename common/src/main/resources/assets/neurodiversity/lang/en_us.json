@@ -1,0 +1,8 @@
+{
+  "item.neurodiversity.adhd_scale": "ADHD Rating Scale",
+  "item.neurodiversity.white_prescription": "White Prescription (Atomoxetine)",
+  "item.neurodiversity.red_prescription": "Red Prescription (Concerta)",
+  "item.neurodiversity.atomoxetine": "Atomoxetine",
+  "item.neurodiversity.concerta": "Concerta",
+  "itemGroup.neurodiversity": "Neurodiversity"
+}

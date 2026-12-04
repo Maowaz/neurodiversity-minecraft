@@ -1,0 +1,42 @@
+plugins {
+    id 'base'
+}
+
+tasks.register('collectJars', Copy) {
+    dependsOn ':forge:build', ':fabric:build'
+    from(project(':forge').layout.buildDirectory.dir('libs')) {
+        include "*-${mod_version}.jar"
+        exclude '*-sources.jar', '*-javadoc.jar', '*-dev.jar'
+        rename { String name -> name.replace('neurodiversity-1.20.1-forge-1.0.3.jar', 'neurodiversity-1.20.1-1.0.3-forge.jar') }
+    }
+    from(project(':fabric').layout.buildDirectory.dir('libs')) {
+        include "*-${mod_version}.jar"
+        exclude '*-sources.jar', '*-javadoc.jar', '*-dev.jar'
+        rename { String name -> name.replace('neurodiversity-1.20.1-fabric-1.0.3.jar', 'neurodiversity-1.20.1-1.0.3-fabric.jar') }
+    }
+    into layout.projectDirectory.dir('dist')
+}
+
+// NeoForge 1.20.1 is backwards-compatible with the Forge 47.x entrypoint and
+// API surface used by this mod, so the reobfuscated Forge artifact is shipped
+// under a NeoForge filename after verification.
+tasks.register('neoforgeJar', Copy) {
+    dependsOn ':forge:build'
+    from(project(':forge').layout.buildDirectory.dir('libs')) {
+        include "*-${mod_version}.jar"
+        exclude '*-sources.jar', '*-javadoc.jar', '*-dev.jar'
+        rename { String name ->
+            name.replace('neurodiversity-1.20.1-forge-1.0.3.jar',
+                    'neurodiversity-1.20.1-1.0.3-neoforge.jar')
+        }
+    }
+    into layout.projectDirectory.dir('dist')
+}
+
+tasks.register('buildAll') {
+    dependsOn 'collectJars', 'neoforgeJar'
+}
+
+tasks.named('wrapper') {
+    validateDistributionUrl = false
+}
