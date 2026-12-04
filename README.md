@@ -16,7 +16,7 @@
 - 单人游戏与多人游戏均可使用；服务器与客户端都需要安装本模组。
 - NeoForge 1.20.1（47.x）使用与 Forge 47.x 兼容的入口和 API，因此 `neoforge` 文件是与 Forge 文件相同的已重混淆构建，仅作为对应加载器的发行文件。Fabric 版本必须额外安装 Fabric API。
 
-构建产物位于 `dist/`。源码工程使用 Gradle 多项目构建，共享代码在 `common/`。
+预构建 jar 可从 [GitHub Releases](https://github.com/Maowaz/neurodiversity-minecraft/releases/tag/v1.0.3) 下载；从源码构建时，产物会收集到 `dist/`。源码工程使用 Gradle 多项目构建，共享代码在 `common/`。
 
 ## 开始游戏：第一次诊断
 
