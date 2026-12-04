@@ -8,15 +8,15 @@
 
 | 加载器 | Minecraft | 文件 | 运行时依赖 |
 |---|---|---|---|
-| Forge | 1.20.1 | `neurodiversity-1.20.1-1.0.3-forge.jar` | Forge 47.x |
-| Fabric | 1.20.1 | `neurodiversity-1.20.1-1.0.3-fabric.jar` | Fabric Loader ≥ 0.15.11 + Fabric API 0.92.x（1.20.1） |
-| NeoForge | 1.20.1 | `neurodiversity-1.20.1-1.0.3-neoforge.jar` | NeoForge 47.x |
+| Forge | 1.20.1 | `neurodiversity-1.20.1-1.0.4-forge.jar` | Forge 47.x |
+| Fabric | 1.20.1 | `neurodiversity-1.20.1-1.0.4-fabric.jar` | Fabric Loader ≥ 0.15.11 + Fabric API 0.92.x（1.20.1） |
+| NeoForge | 1.20.1 | `neurodiversity-1.20.1-1.0.4-neoforge.jar` | NeoForge 47.x |
 
 - Java 17。
 - 单人游戏与多人游戏均可使用；服务器与客户端都需要安装本模组。
 - NeoForge 1.20.1（47.x）使用与 Forge 47.x 兼容的入口和 API，因此 `neoforge` 文件是与 Forge 文件相同的已重混淆构建，仅作为对应加载器的发行文件。Fabric 版本必须额外安装 Fabric API。
 
-预构建 jar 可从 [GitHub Releases](https://github.com/Maowaz/neurodiversity-minecraft/releases/tag/v1.0.3) 下载；从源码构建时，产物会收集到 `dist/`。源码工程使用 Gradle 多项目构建，共享代码在 `common/`。
+预构建 jar 可从 [GitHub Releases](https://github.com/Maowaz/neurodiversity-minecraft/releases) 下载；从源码构建时，产物会收集到 `dist/`。源码工程使用 Gradle 多项目构建，共享代码在 `common/`。
 
 ## 开始游戏：第一次诊断
 
@@ -82,7 +82,7 @@
 ### ADHD
 
 - **注意力缺陷型**（系统随机 1/3）：
-  - 周期性的走神：切换快捷栏、短暂失去任务焦点；
+  - 周期性的走神：视线会被缓慢、无规律地带偏约 3 秒，短暂失去任务焦点；
   - 粗心失误：工具额外磨损、攻击落空、阅读/交易时走神；
   - 丢失/放错物品：背包中的物品被移到别的格子，或掉落在附近且短时间无法拾取；
   - 执行功能/回避：面对附魔台、铁砧、讲台等需要持续投入的方块时，有概率直接放弃交互；
@@ -152,9 +152,9 @@ B 组四类中，系统**随机抽取两类**，并在每类中随机选 1 个�
 
 产物会收集到 `dist/`：
 
-- `neurodiversity-1.20.1-1.0.3-forge.jar`
-- `neurodiversity-1.20.1-1.0.3-fabric.jar`
-- `neurodiversity-1.20.1-1.0.3-neoforge.jar`
+- `neurodiversity-1.20.1-1.0.4-forge.jar`
+- `neurodiversity-1.20.1-1.0.4-fabric.jar`
+- `neurodiversity-1.20.1-1.0.4-neoforge.jar`
 
 也可以单独构建：
 

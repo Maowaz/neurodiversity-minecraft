@@ -7,12 +7,12 @@ tasks.register('collectJars', Copy) {
     from(project(':forge').layout.buildDirectory.dir('libs')) {
         include "*-${mod_version}.jar"
         exclude '*-sources.jar', '*-javadoc.jar', '*-dev.jar'
-        rename { String name -> name.replace('neurodiversity-1.20.1-forge-1.0.3.jar', 'neurodiversity-1.20.1-1.0.3-forge.jar') }
+        rename { String name -> name.replace('neurodiversity-1.20.1-forge-1.0.4.jar', 'neurodiversity-1.20.1-1.0.4-forge.jar') }
     }
     from(project(':fabric').layout.buildDirectory.dir('libs')) {
         include "*-${mod_version}.jar"
         exclude '*-sources.jar', '*-javadoc.jar', '*-dev.jar'
-        rename { String name -> name.replace('neurodiversity-1.20.1-fabric-1.0.3.jar', 'neurodiversity-1.20.1-1.0.3-fabric.jar') }
+        rename { String name -> name.replace('neurodiversity-1.20.1-fabric-1.0.4.jar', 'neurodiversity-1.20.1-1.0.4-fabric.jar') }
     }
     into layout.projectDirectory.dir('dist')
 }
@@ -26,8 +26,8 @@ tasks.register('neoforgeJar', Copy) {
         include "*-${mod_version}.jar"
         exclude '*-sources.jar', '*-javadoc.jar', '*-dev.jar'
         rename { String name ->
-            name.replace('neurodiversity-1.20.1-forge-1.0.3.jar',
-                    'neurodiversity-1.20.1-1.0.3-neoforge.jar')
+            name.replace('neurodiversity-1.20.1-forge-1.0.4.jar',
+                    'neurodiversity-1.20.1-1.0.4-neoforge.jar')
         }
     }
     into layout.projectDirectory.dir('dist')

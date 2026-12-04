@@ -25,6 +25,10 @@ public final class RuntimeState {
     public long lastItemLoss;
     public long lastCarelessWear;
     public long openContainerTicks;
+    public int distractionTicks;
+    public int distractionStepCooldown;
+    public float distractionYaw;
+    public float distractionPitch;
     public int villagerFailures;
     public double socialLoad;
     public boolean wasSleeping;

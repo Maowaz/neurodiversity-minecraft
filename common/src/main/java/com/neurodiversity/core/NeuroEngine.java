@@ -11,8 +11,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket;
 import net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -100,6 +103,7 @@ public final class NeuroEngine {
     public static void onRespawn(ServerPlayer player) {
         RuntimeState rt = state(player);
         rt.wasSleeping = false;
+        rt.distractionTicks = 0;
         rt.lastDimension = player.level().dimension();
         PlayerProfile profile = NeuroSavedData.get(player.server).profile(player);
         if (profile.hasAsd() && profile.symptomsEnabled()) {
@@ -146,6 +150,7 @@ public final class NeuroEngine {
         }
 
         if (!profile.symptomsEnabled()) {
+            rt.distractionTicks = 0;
             return;
         }
 
@@ -168,6 +173,8 @@ public final class NeuroEngine {
                 Texts.chat(player, "§e你听着村民说话，注意力却飘走了，交易界面自动关上了。");
             }
         }
+
+        tickDistraction(player, rt);
 
         if (profile.hasAdhd()) {
             ensureAdhdTimers(player, profile, rt);
@@ -215,6 +222,52 @@ public final class NeuroEngine {
         }
     }
 
+    /**
+     * Three seconds of slow, involuntary gaze drift. This is server-driven
+     * with vanilla player look-at packets so it works on Forge and Fabric
+     * without a custom client channel. The camera is moved in small steps
+     * rather than snapped around rapidly.
+     */
+    private static void startDistraction(ServerPlayer player, RuntimeState rt) {
+        rt.distractionTicks = 60;
+        rt.distractionStepCooldown = 0;
+        rt.distractionYaw = player.getYRot();
+        rt.distractionPitch = player.getXRot();
+    }
+
+    private static void tickDistraction(ServerPlayer player, RuntimeState rt) {
+        if (rt.distractionTicks <= 0) {
+            return;
+        }
+        if (player.isSleeping()) {
+            rt.distractionTicks = 0;
+            return;
+        }
+        rt.distractionTicks--;
+        if (rt.distractionTicks == 0) {
+            Texts.action(player, "§7你慢慢回过神来。");
+            return;
+        }
+        if (rt.distractionStepCooldown-- > 0) {
+            return;
+        }
+        // Small offsets every 0.4-0.6 seconds: visible drift, not a fast spin.
+        rt.distractionStepCooldown = 8 + player.getRandom().nextInt(5);
+        rt.distractionYaw = Mth.wrapDegrees(rt.distractionYaw
+                + (player.getRandom().nextFloat() - 0.5F) * 10.0F);
+        rt.distractionPitch = Mth.clamp(rt.distractionPitch
+                + (player.getRandom().nextFloat() - 0.5F) * 6.0F, -65.0F, 65.0F);
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = Vec3.directionFromRotation(rt.distractionPitch, rt.distractionYaw);
+        Vec3 target = eye.add(look.scale(24.0D));
+        player.connection.send(new ClientboundPlayerLookAtPacket(
+                EntityAnchorArgument.Anchor.EYES, target.x, target.y, target.z));
+        // Keep server-side rotation close to the forced client view as well.
+        player.setYRot(rt.distractionYaw);
+        player.setXRot(rt.distractionPitch);
+        player.setYHeadRot(rt.distractionYaw);
+    }
+
     private static long scaleInterval(PlayerProfile profile, long ticks) {
         double paceScale = profile.symptomPace().intervalScale();
         return Math.max(20L, Math.round(ticks * BASE_SYMPTOM_INTERVAL_SCALE * paceScale));
@@ -254,10 +307,8 @@ public final class NeuroEngine {
         int roll = player.getRandom().nextInt(4);
         switch (roll) {
             case 0 -> {
-                int slot = player.getRandom().nextInt(9);
-                player.getInventory().selected = slot;
-                player.connection.send(new ClientboundSetCarriedItemPacket(slot));
-                Texts.action(player, "§e你听着听着就走神了，注意力落到了别处。");
+                startDistraction(player, rt);
+                Texts.action(player, "§e你走神了，视线不由自主地飘向别处……");
             }
             case 1 -> {
                 ItemStack held = player.getMainHandItem();

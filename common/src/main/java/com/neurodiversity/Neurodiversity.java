@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 public final class Neurodiversity {
     public static final String MOD_ID = "neurodiversity";
     public static final String MOD_NAME = "神经多样性：ADHD 与 ASD 生活";
-    public static final String VERSION = "1.0.3";
+    public static final String VERSION = "1.0.4";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_NAME);
 
     private Neurodiversity() {
