@@ -16,6 +16,7 @@ import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -47,6 +48,7 @@ public final class NeuroEngine {
      * balance while leaving medication safety rules untouched.
      */
     private static final double BASE_SYMPTOM_INTERVAL_SCALE = 0.72D;
+    private static final double RUSH_DASH_SPEED = 0.65D;
 
     private static final Map<UUID, RuntimeState> STATES = new HashMap<>();
 
@@ -441,16 +443,36 @@ public final class NeuroEngine {
                     talkNearby(player, "§7" + player.getGameProfile().getName() + " 突然插了一句：『等一下，我刚刚想到——』");
                 }
             }
-            case 3 -> {
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0, false, false, true));
-                player.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 0, false, false, true));
-                Texts.action(player, "§c你突然想都没想就冲了出去，差点忽略安全规则。");
-            }
+            case 3 -> rushOutEvent(player);
             default -> {
                 talkNearby(player, "§7" + player.getGameProfile().getName() + " 的话匣子突然打开了，停不下来。");
                 Texts.action(player, "§c你忍不住说了很多话，语速越来越快。");
             }
         }
+    }
+
+    private static void rushOutEvent(ServerPlayer player) {
+        // Keep the existing speed/jump effects, but hide their HUD icons so the
+        // involuntary behavior is not announced through a status-effect prompt.
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0, false, false, false));
+        player.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 0, false, false, false));
+        if (!canRushForward(player)) {
+            return;
+        }
+        Vec3 forward = Vec3.directionFromRotation(0.0F, player.getYRot());
+        player.push(forward.x * RUSH_DASH_SPEED, 0.0D, forward.z * RUSH_DASH_SPEED);
+        player.setSprinting(true);
+        // Server-side velocity changes are not automatically mirrored to the
+        // owning client for player entities. Send the vanilla motion packet
+        // explicitly so the dash is visible in singleplayer and multiplayer.
+        player.connection.send(new ClientboundSetEntityMotionPacket(player));
+        player.hurtMarked = false;
+    }
+
+    private static boolean canRushForward(ServerPlayer player) {
+        return player.hurtTime <= 0
+                && player.invulnerableTime <= 0
+                && player.getFoodData().getFoodLevel() >= 3;
     }
 
     private static void talkNearby(ServerPlayer player, String message) {

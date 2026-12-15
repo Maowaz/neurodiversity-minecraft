@@ -8,9 +8,9 @@
 
 | 加载器 | Minecraft | 文件 | 运行时依赖 |
 |---|---|---|---|
-| Forge | 1.20.1 | `neurodiversity-1.20.1-1.0.5-forge.jar` | Forge 47.x |
-| Fabric | 1.20.1 | `neurodiversity-1.20.1-1.0.5-fabric.jar` | Fabric Loader ≥ 0.15.11 + Fabric API 0.92.x（1.20.1） |
-| NeoForge | 1.20.1 | `neurodiversity-1.20.1-1.0.5-neoforge.jar` | NeoForge 47.x |
+| Forge | 1.20.1 | `neurodiversity-1.20.1-1.0.6-forge.jar` | Forge 47.x |
+| Fabric | 1.20.1 | `neurodiversity-1.20.1-1.0.6-fabric.jar` | Fabric Loader ≥ 0.15.11 + Fabric API 0.92.x（1.20.1） |
+| NeoForge | 1.20.1 | `neurodiversity-1.20.1-1.0.6-neoforge.jar` | NeoForge 47.x |
 
 - Java 17。
 - 单人游戏与多人游戏均可使用；服务器与客户端都需要安装本模组。
@@ -89,7 +89,7 @@
   - 与村民交易时可能听漏对话，交易界面自动关闭。
 - **多动/冲动型**（系统随机 1/3）：
   - 坐立不安、突然跳跃、切换手持物；
-  - 冲动行为：抢话、突然挥动、短暂冲刺、忽略安全规则；
+  - 冲动行为：抢话、突然挥动、短暂冲刺、忽略安全规则；“冲出去”会无提示地沿当前朝向短暂前冲，受击中或饥饿值低于 3 时不会前冲；
   - 等待困难：容器/交易界面开太久会被强行关闭；
   - 话多：在附近有其他玩家时会出现“插话”的提示。
 - **混合型**（系统随机 1/3）：以上两组同时存在。
@@ -152,9 +152,9 @@ B 组四类中，系统**随机抽取两类**，并在每类中随机选 1 个�
 
 产物会收集到 `dist/`：
 
-- `neurodiversity-1.20.1-1.0.5-forge.jar`
-- `neurodiversity-1.20.1-1.0.5-fabric.jar`
-- `neurodiversity-1.20.1-1.0.5-neoforge.jar`
+- `neurodiversity-1.20.1-1.0.6-forge.jar`
+- `neurodiversity-1.20.1-1.0.6-fabric.jar`
+- `neurodiversity-1.20.1-1.0.6-neoforge.jar`
 
 也可以单独构建：
 
